@@ -5,7 +5,7 @@
     "check": "node check.mjs"
   },
   "dependencies": {
-    "@kubohiroya/sb3-toolchain": "0.35.3",
+    "@kubohiroya/sb3-toolchain": "0.39.0",
     "fflate": "0.8.4",
     "yaml": "2.9.1",
     "@kubohiroya/turbowarp-app-shell": "0.6.4",
