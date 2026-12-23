@@ -1,0 +1,449 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "dsl4-pose-confidence": [
+          "ポーズ認識",
+          0
+        ],
+        "dsl4-pose-progress": [
+          "チャージ",
+          0
+        ]
+      },
+      "lists": {},
+      "broadcasts": {
+        "kamishibaiReturnToTitleBroadcast": "kamishibaiReturnToTitle"
+      },
+      "blocks": {
+        "titleFlag": {
+          "opcode": "event_whenflagclicked",
+          "next": "titleFlagShow",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 48,
+          "y": 64
+        },
+        "titleFlagShow": {
+          "opcode": "kubohiroyakamishibai4_kubohiroyakamishibairuntime4__showTitle",
+          "next": null,
+          "parent": "titleFlag",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "titleStageClick": {
+          "opcode": "event_whenstageclicked",
+          "next": "titleStageClickClose",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 48,
+          "y": 260
+        },
+        "titleStageClickClose": {
+          "opcode": "kubohiroyakamishibai4_kubohiroyakamishibairuntime4__closeTitle",
+          "next": null,
+          "parent": "titleStageClick",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "kamishibaiReturnToTitleHat": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "kamishibaiReturnToTitleShow",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "kamishibaiReturnToTitle",
+              "kamishibaiReturnToTitleBroadcast"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 48,
+          "y": 456
+        },
+        "kamishibaiReturnToTitleShow": {
+          "opcode": "kubohiroyakamishibai4_kubohiroyakamishibairuntime4__showTitle",
+          "next": null,
+          "parent": "kamishibaiReturnToTitleHat",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "embedded-yaml-document": {
+          "opcode": "kubohiroyakamishibai4_kubohiroyakamishibairuntime4__embeddedYaml",
+          "next": null,
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "DOCUMENT": [
+              "tw-embedded-yaml:1:kamishibai-dsl4:story",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 32,
+          "y": -48
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "Beach1",
+          "bitmapResolution": 2,
+          "dataFormat": "png",
+          "assetId": "eb776c9010f3e8cb37c996ed28ced040",
+          "md5ext": "eb776c9010f3e8cb37c996ed28ced040.png",
+          "rotationCenterX": 480,
+          "rotationCenterY": 320
+        },
+        {
+          "name": "Dragon Castle",
+          "bitmapResolution": 2,
+          "dataFormat": "png",
+          "assetId": "cb0680dde39f37183cf6a036c1ba9d84",
+          "md5ext": "cb0680dde39f37183cf6a036c1ba9d84.png",
+          "rotationCenterX": 480,
+          "rotationCenterY": 320
+        }
+      ],
+      "sounds": [
+        {
+          "name": "Gong",
+          "assetId": "953ecfbb79d1974cf8a510922f3cc97d",
+          "dataFormat": "mp3",
+          "format": "",
+          "md5ext": "953ecfbb79d1974cf8a510922f3cc97d.mp3",
+          "rate": 44100,
+          "sampleCount": 213120
+        },
+        {
+          "name": "Ocean Wave",
+          "assetId": "9bdabd397aac6305ceb80899c7b2ae78",
+          "dataFormat": "mp3",
+          "format": "",
+          "md5ext": "9bdabd397aac6305ceb80899c7b2ae78.mp3",
+          "rate": 44100,
+          "sampleCount": 202752
+        }
+      ],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "Urashima",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {},
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "Urashima-box-1",
+          "bitmapResolution": 1,
+          "dataFormat": "png",
+          "assetId": "f937d1f9c7834e9523c54d4eb501eb34",
+          "md5ext": "f937d1f9c7834e9523c54d4eb501eb34.png",
+          "rotationCenterX": 180,
+          "rotationCenterY": 180
+        },
+        {
+          "name": "Urashima-open-3",
+          "bitmapResolution": 1,
+          "dataFormat": "png",
+          "assetId": "3ee01b9e5d5cfa4c7a0962a787952539",
+          "md5ext": "3ee01b9e5d5cfa4c7a0962a787952539.png",
+          "rotationCenterX": 180,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 3,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "all around"
+    },
+    {
+      "isStage": false,
+      "name": "Princess",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {},
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "Princess",
+          "bitmapResolution": 2,
+          "dataFormat": "png",
+          "assetId": "311db3d89b8655e93fab1cee54f44702",
+          "md5ext": "311db3d89b8655e93fab1cee54f44702.png",
+          "rotationCenterX": 360,
+          "rotationCenterY": 360
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 5,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 70,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "all around"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "dsl4-pose-confidence",
+      "mode": "slider",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "ポーズ認識"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0,
+      "visible": false,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    },
+    {
+      "id": "dsl4-pose-progress",
+      "mode": "slider",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "チャージ"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 343,
+      "y": 0,
+      "visible": false,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    }
+  ],
+  "extensions": [
+    "kubohiroyakamishibai4"
+  ],
+  "extensionURLs": {},
+  "extensionStorage": {
+    "kubohiroyakamishibai4": {
+      "formatVersion": 1,
+      "components": {
+        "kubohiroyakamishibairuntime4": {
+          "source": {
+            "formatVersion": 1,
+            "mode": "embedded",
+            "sourceId": "main",
+            "displayName": "story.kamishibai.yaml",
+            "mediaType": "application/yaml",
+            "encoding": "utf-8",
+            "byteLength": 1424,
+            "integrity": "sha256-CUj4RMlxnyEjk0MMV0t0NOx6N9WhQhtnEJWUq3fdTNc=",
+            "text": "kamishibai: \"4.0\"\ntitleScreen:\n  title: 玉手箱の約束\n  scriptLicense: MPL-2.0\n  credits:\n    - title: Princess（720px に縮小）\n      author: Hiroya Kubo\n      license: CC BY-SA 4.0\n      licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/\n      source: https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/blob/7fefccd4f928e2cc6bf775247b7484f04e0bd5c1/resources/20260801/master/Princess.png\ncontrols:\n  keymaps:\n    production:\n      Space: navigation.nextAction\nassets:\n  Princess: costume:Princess\n  Urashima-box-1: costume:Urashima\n  Urashima-open-3: costume:Urashima\n  Dragon Castle: backdrop\n  Beach1: backdrop\n  Gong: sound\n  Ocean Wave: sound\nactors:\n  Princess: Princess\n  Urashima: Urashima-box-1\nscenes:\n  welcome:\n    - stage: Dragon Castle\n    - sound: Gong\n    - Princess.show: {skin: Princess, x: -125, y: -27, scale: 65}\n    - Urashima.show: {skin: Urashima-box-1, x: 120, y: -57, scale: 45}\n    - Princess.say: {text: この箱は開けないでくださいね。, seconds: 3}\n    - Urashima.say: {text: はい、約束します。, seconds: 3}\n    - Princess.setTransparency: 100\n  ending:\n    - stage: Beach1\n    - sound: Ocean Wave\n    - Urashima.say: {text: でも、中には何があるんだろう。, seconds: 3}\n    - Urashima.show: {skin: Urashima-open-3, x: 0, y: -57, scale: 45}\n    - Urashima.say: {text: しまった！　開けちゃった！, seconds: 3}\n"
+          },
+          "artifact": {
+            "formatVersion": 1,
+            "sourceIntegrity": "sha256-CUj4RMlxnyEjk0MMV0t0NOx6N9WhQhtnEJWUq3fdTNc=",
+            "controlProfile": "production",
+            "resolvedKeymap": {
+              "Space": "navigation.nextAction"
+            },
+            "resolvedKeymapIntegrity": "sha256-gAucwg58IYU8GVvUd1hV5XTOk50dlNMtn4FIf/GS6/Y=",
+            "historyNavigationEnabled": false
+          },
+          "application": {
+            "mode": "story"
+          },
+          "assets": {
+            "formatVersion": 1,
+            "manifest": {
+              "formatVersion": 1,
+              "assets": [
+                {
+                  "id": "@project/backdrop/Stage/Beach1",
+                  "kind": "backdrop",
+                  "loading": "eager",
+                  "bitmapResolution": 2,
+                  "source": {
+                    "type": "project",
+                    "name": "Beach1"
+                  }
+                },
+                {
+                  "id": "@project/sound/Stage/Gong",
+                  "kind": "sound",
+                  "loading": "eager",
+                  "source": {
+                    "type": "project",
+                    "name": "Gong"
+                  }
+                },
+                {
+                  "id": "Beach1",
+                  "kind": "backdrop",
+                  "loading": "eager",
+                  "bitmapResolution": 1,
+                  "source": {
+                    "type": "project",
+                    "name": "Beach1"
+                  }
+                },
+                {
+                  "id": "Dragon Castle",
+                  "kind": "backdrop",
+                  "loading": "eager",
+                  "bitmapResolution": 1,
+                  "source": {
+                    "type": "project",
+                    "name": "Dragon Castle"
+                  }
+                },
+                {
+                  "id": "Gong",
+                  "kind": "sound",
+                  "loading": "eager",
+                  "source": {
+                    "type": "project",
+                    "name": "Gong"
+                  }
+                },
+                {
+                  "id": "Ocean Wave",
+                  "kind": "sound",
+                  "loading": "eager",
+                  "source": {
+                    "type": "project",
+                    "name": "Ocean Wave"
+                  }
+                },
+                {
+                  "id": "Princess",
+                  "kind": "costume",
+                  "loading": "eager",
+                  "target": "Princess",
+                  "bitmapResolution": 1,
+                  "source": {
+                    "type": "project",
+                    "name": "Princess"
+                  }
+                },
+                {
+                  "id": "Urashima-box-1",
+                  "kind": "costume",
+                  "loading": "eager",
+                  "target": "Urashima",
+                  "bitmapResolution": 1,
+                  "source": {
+                    "type": "project",
+                    "name": "Urashima-box-1"
+                  }
+                },
+                {
+                  "id": "Urashima-open-3",
+                  "kind": "costume",
+                  "loading": "eager",
+                  "target": "Urashima",
+                  "bitmapResolution": 1,
+                  "source": {
+                    "type": "project",
+                    "name": "Urashima-open-3"
+                  }
+                }
+              ]
+            },
+            "files": [],
+            "integrity": "sha256-9L2xOVtLC61smRXJ/17o/tYFZ5Ejbe1cM7DTi5T15Kc="
+          },
+          "poseNet": {
+            "formatVersion": 1,
+            "encoding": "remote",
+            "baseUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-app/posenet/",
+            "files": [
+              {
+                "path": "model-stride16.json",
+                "mediaType": "application/json",
+                "size": 49720,
+                "sha256": "dd63bf2d3b983e8c80020749f135164beda00a33374c8a7be230b9598f24f798"
+              },
+              {
+                "path": "group1-shard1of2.bin",
+                "mediaType": "application/octet-stream",
+                "size": 4194304,
+                "sha256": "ce6afc62f89782d43139fab76c641b281a82dee2cd2759aa036c4b28aea16439"
+              },
+              {
+                "path": "group1-shard2of2.bin",
+                "mediaType": "application/octet-stream",
+                "size": 838476,
+                "sha256": "2a35b8cfb86eb50928931e03dc30c0972fdd375f148b177ee40676b81a17692d"
+              }
+            ]
+          }
+        }
+      },
+      "appScreenBackdrops": {
+        "Title": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+CiAgPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmNGZmZmIiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwMDVmNTAiPlR1cmJvV2FycCBLYW1pc2hpYmFpPC90ZXh0PgogIDx0ZXh0IHg9IjI0MCIgeT0iNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNGQ2YjY0Ij5WZXJzaW9uIDQuMC4xMjQgKDIwMjYvMTIvMjIpPC90ZXh0PgogIDxsaW5lIHgxPSIyNyIgeTE9IjI0NCIgeDI9IjQ1MyIgeTI9IjI0NCIgc3Ryb2tlPSIjYjlkZGQyIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS41IiBmaWxsPSIjNGQ2YjY0Ij5UaGlzIGFwcGxpY2F0aW9uJmFwb3M7cyBzb3VyY2UgY29kZSBpcyBwcm92aWRlZCB1bmRlciB0aGUgTW96aWxsYSBQdWJsaWMgTGljZW5zZSAyLjAgKE1QTC0yLjApLjwvdGV4dD4KICA8dGV4dCB4PSIyNDAiIHk9IjMwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM0ZDZiNjQiPkZhY3VsdHkgb2YgUG9saWN5IFBsYW5uaW5nIGFuZCBNYW5hZ2VtZW50LCBDaGliYSBVbml2ZXJzaXR5IG9mIENvbW1lcmNlPC90ZXh0PgogIDx0ZXh0IHg9IjI0MCIgeT0iMzIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzRkNmI2NCI+SGlyb3lhIEt1Ym8gJmx0O2hpcm95YUBjdWMuYWMuanAmZ3Q7PC90ZXh0Pgo8L3N2Zz4K",
+        "TitleRuntime": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+CiAgPG1ldGFkYXRhPmxvY2FsZTpqYTwvbWV0YWRhdGE+CiAgPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmNGZmZmIiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwMDVmNTAiPlR1cmJvV2FycOe0meiKneWxhTwvdGV4dD4KICA8dGV4dCB4PSIyNDAiIHk9IjU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzRkNmI2NCI+VmVyc2lvbiA0LjAuMTI0ICgyMDI2LzEyLzIyKTwvdGV4dD4KICA8bGluZSB4MT0iMjciIHkxPSIyNDQiIHgyPSI0NTMiIHkyPSIyNDQiIHN0cm9rZT0iI2I5ZGRkMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMjQwIiB5PSIyNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzRkNmI2NCI+5pys44Ki44OX44Oq44Gu44K944O844K544Kz44O844OJ44GvTW96aWxsYSBQdWJsaWMgTGljZW5zZSAyLjDvvIhNUEwtMi4w77yJ44Gn5o+Q5L6b44GV44KM44Gm44GE44G+44GZ44CCPC90ZXh0PgogIDx0ZXh0IHg9IjI0MCIgeT0iMzIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzRkNmI2NCI+5Y2D6JGJ5ZWG56eR5aSn5a2m44CA57eP5ZCI5pS/562W5a2m6YOoIOOAgOS5heS/nSDoo5XkuZ8gJmx0O2hpcm95YUBjdWMuYWMuanAmZ3Q7PC90ZXh0Pgo8L3N2Zz4K",
+        "Menu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+CiAgPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmNGZmZmIiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzAwN2Q2NiI+VHVyYm9XYXJwIEthbWlzaGliYWk8L3RleHQ+Cjwvc3ZnPgo=",
+        "MenuRuntime": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+CiAgPG1ldGFkYXRhPmxvY2FsZTpqYTwvbWV0YWRhdGE+CiAgPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmNGZmZmIiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzAwN2Q2NiI+VHVyYm9XYXJw57SZ6Iqd5bGFPC90ZXh0Pgo8L3N2Zz4K"
+      }
+    }
+  },
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0-turbowarp-c4823421cb7c17d8d8a89878851ce1668c26a21f",
+    "agent": "turbowarp-kamishibai-app DSL 4.0 release generator"
+  },
+  "turboWarpPlus": {
+    "schemaVersion": 1,
+    "extensions": [
+      {
+        "id": "kubohiroyakamishibai4",
+        "execution": "unsandboxed",
+        "sha256": "c3297782d56ea32228bce7c0f549b931843bace9431e1f7b605e4ff481e924d5",
+        "source": {
+          "type": "remote-cacheable",
+          "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js"
+        }
+      }
+    ]
+  }
+}
