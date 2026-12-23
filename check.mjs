@@ -5,6 +5,7 @@ import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync,
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {parse} from 'yaml';
+import {unpackSb3, validateSourceFiles} from '@kubohiroya/sb3-toolchain/browser';
 import {unzipSync} from 'fflate';
 
 const json = file => JSON.parse(readFileSync(file));
@@ -62,6 +63,11 @@ try {
   assert.deepEqual(Object.keys(zip).sort(), ['project.json', 'tw-plus/workspace.json', ...files].sort());
   assert.deepEqual(JSON.parse(Buffer.from(zip['project.json'])), p);
   assert(readFileSync('.tw-plus/workspace.json').equals(zip['tw-plus/workspace.json']));
+  // Exercise the same browser-side validation as the Editor before distributing the SB3.
+  const {files: folder} = await unpackSb3(bytes);
+  await validateSourceFiles(folder);
+  assert.deepEqual(JSON.parse(Buffer.from(folder.get('project.source.json'))), p);
+  assert(readFileSync('.tw-plus/workspace.json').equals(folder.get('.tw-plus/workspace.json')));
   mkdirSync('dist', {recursive: true});
   for (const file of ['CREDITS.json', 'LICENSE', 'index.html']) copyFileSync(file, 'dist/' + file);
   copyFileSync(built, 'dist/lesson.sb3');
