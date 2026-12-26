@@ -55,19 +55,29 @@ try {
   const text = join(tmp, 'story.kamishibai.yaml');
   writeFileSync(text, source.text);
   run('turbowarp-kamishibai-app/bin/turbowarp-kamishibai.mjs', 'validate-dsl4', '--input', text);
-  toolchain('check', '.');
+  // Build from an isolated source so a learner's local view never enters the archive.
+  const input = join(tmp, 'project');
+  mkdirSync(join(input, 'assets'), {recursive: true});
+  mkdirSync(join(input, '.tw-plus'));
+  for (const file of ['project.source.json', 'sb3-source.json', 'embedded-extensions.json']) {
+    copyFileSync(file, join(input, file));
+  }
+  for (const file of files) copyFileSync(join('assets', file), join(input, 'assets', file));
+  const defaults = readFileSync('config/default-workspace.json');
+  writeFileSync(join(input, '.tw-plus/workspace.json'), defaults);
+  toolchain('check', input);
   const built = join(tmp, 'lesson.sb3');
-  toolchain('build', '.', '--output', built, '--yes');
+  toolchain('build', input, '--output', built, '--yes');
   const bytes = readFileSync(built);
   const zip = unzipSync(bytes);
   assert.deepEqual(Object.keys(zip).sort(), ['project.json', 'tw-plus/workspace.json', ...files].sort());
   assert.deepEqual(JSON.parse(Buffer.from(zip['project.json'])), p);
-  assert(readFileSync('.tw-plus/workspace.json').equals(zip['tw-plus/workspace.json']));
+  assert(defaults.equals(zip['tw-plus/workspace.json']));
   // Exercise the same browser-side validation as the Editor before distributing the SB3.
   const {files: folder} = await unpackSb3(bytes);
   await validateSourceFiles(folder);
   assert.deepEqual(JSON.parse(Buffer.from(folder.get('project.source.json'))), p);
-  assert(readFileSync('.tw-plus/workspace.json').equals(folder.get('.tw-plus/workspace.json')));
+  assert(defaults.equals(folder.get('.tw-plus/workspace.json')));
   mkdirSync('dist', {recursive: true});
   for (const file of ['CREDITS.json', 'LICENSE', 'index.html']) copyFileSync(file, 'dist/' + file);
   copyFileSync(built, 'dist/lesson.sb3');
