@@ -19,6 +19,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node prepare-app.mjs
       - run: npm run check
+      - run: node check-workspace.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: checked-lesson

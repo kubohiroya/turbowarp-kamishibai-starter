@@ -10,3 +10,6 @@ node_modules/
 .env
 .env.*
 *.pem
+
+# Per-device Plus Editor state. The distributable uses config/default-workspace.json.
+/.tw-plus/workspace.json
